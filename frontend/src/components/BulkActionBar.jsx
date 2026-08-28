@@ -50,7 +50,7 @@ export default function BulkActionBar({
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
           <select
             className="filter-select"
-            style={{ padding: '6px 10px', fontSize: '12px', background: 'rgba(255,255,255,0.06)' }}
+            style={{ padding: '6px 10px', fontSize: '12px' }}
             defaultValue=""
             onChange={(e) => {
               if (e.target.value) {
@@ -71,7 +71,7 @@ export default function BulkActionBar({
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
           <select
             className="filter-select"
-            style={{ padding: '6px 10px', fontSize: '12px', background: 'rgba(255,255,255,0.06)' }}
+            style={{ padding: '6px 10px', fontSize: '12px' }}
             defaultValue=""
             onChange={(e) => {
               if (e.target.value) {
@@ -92,7 +92,7 @@ export default function BulkActionBar({
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
           <select
             className="filter-select"
-            style={{ padding: '6px 10px', fontSize: '12px', background: 'rgba(255,255,255,0.06)', maxWidth: '160px' }}
+            style={{ padding: '6px 10px', fontSize: '12px', maxWidth: '160px' }}
             defaultValue=""
             onChange={(e) => {
               if (e.target.value !== '') {

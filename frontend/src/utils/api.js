@@ -85,6 +85,19 @@ export const api = {
     return handleResponse(response);
   },
   
+  logout: async () => {
+    try {
+      await fetch(`${BASE_URL}/auth/logout`, {
+        method: 'POST',
+        headers: getHeaders(),
+      });
+    } catch (e) {
+      // ignore network errors on logout
+    } finally {
+      api.removeToken();
+    }
+  },
+
   setToken: (token) => {
     localStorage.setItem('token', token);
     window.dispatchEvent(new Event('auth_change'));
@@ -92,6 +105,11 @@ export const api = {
   
   removeToken: () => {
     localStorage.removeItem('token');
+    try {
+      sessionStorage.clear();
+    } catch (e) {
+      // ignore
+    }
     window.dispatchEvent(new Event('auth_change'));
   },
   

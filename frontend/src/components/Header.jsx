@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Bell, Plus, KanbanSquare, ListFilter, LayoutDashboard, CheckCheck, Inbox } from 'lucide-react';
+import { Bell, Plus, KanbanSquare, ListFilter, LayoutDashboard, CheckCheck, Inbox, LogOut, ShieldCheck } from 'lucide-react';
 
 export default function Header({
   title,
@@ -11,9 +11,13 @@ export default function Header({
   onMarkAllAsRead,
   onSelectTaskId,
   onAddTask,
+  user,
+  onLogout,
 }) {
   const [showDropdown, setShowDropdown] = useState(false);
+  const [showUserDropdown, setShowUserDropdown] = useState(false);
   const dropdownRef = useRef(null);
+  const userDropdownRef = useRef(null);
 
   const unreadCount = notifications.filter((n) => !n.isRead).length;
 
@@ -22,12 +26,20 @@ export default function Header({
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setShowDropdown(false);
       }
+      if (userDropdownRef.current && !userDropdownRef.current.contains(event.target)) {
+        setShowUserDropdown(false);
+      }
     }
     document.addEventListener('mousedown', handleClickOutside);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
+
+  const getInitials = (name) => {
+    if (!name) return 'U';
+    return name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase();
+  };
 
   const formatTime = (dateString) => {
     if (!dateString) return '';
@@ -150,6 +162,61 @@ export default function Header({
             </div>
           )}
         </div>
+
+        {/* User Profile / Account Menu */}
+        {user && (
+          <div className="user-header-wrapper" ref={userDropdownRef}>
+            <button
+              type="button"
+              className="user-header-btn"
+              onClick={() => setShowUserDropdown(!showUserDropdown)}
+              title={`${user.name} (${user.role || 'Member'})`}
+            >
+              <div
+                className="avatar-bubble sm"
+                style={{ backgroundColor: user.avatarColor || '#38bdf8' }}
+              >
+                {getInitials(user.name)}
+              </div>
+              <span className="user-header-name">{user.name}</span>
+            </button>
+
+            {showUserDropdown && (
+              <div className="user-header-dropdown">
+                <div className="user-header-dropdown-info">
+                  <div
+                    className="avatar-bubble"
+                    style={{ backgroundColor: user.avatarColor || '#38bdf8' }}
+                  >
+                    {getInitials(user.name)}
+                  </div>
+                  <div className="user-header-dropdown-text">
+                    <span className="user-dropdown-name">{user.name}</span>
+                    <span className="user-dropdown-email">{user.email}</span>
+                    <span className="user-dropdown-role">
+                      <ShieldCheck size={12} style={{ display: 'inline', marginRight: '3px' }} />
+                      {user.role || 'Team Member'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="user-header-dropdown-actions">
+                  <button
+                    type="button"
+                    className="user-dropdown-logout-btn"
+                    onClick={() => {
+                      setShowUserDropdown(false);
+                      if (onLogout) onLogout();
+                    }}
+                  >
+                    <LogOut size={15} />
+                    <span>Sign Out</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </header>
   );

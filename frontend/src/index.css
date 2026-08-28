@@ -559,6 +559,49 @@ button, input, select, textarea {
   color: var(--text-faint);
 }
 
+/* Global Select & Option Dropdowns */
+select {
+  background-color: #0f172a;
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+select option {
+  background-color: #090d16 !important;
+  color: #f8fafc !important;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+select option:disabled {
+  color: #64748b !important;
+  background-color: #090d16 !important;
+}
+
+select option:hover,
+select option:focus,
+select option:checked {
+  background-color: #1e293b !important;
+  color: #38bdf8 !important;
+}
+
+select optgroup {
+  background-color: #090d16 !important;
+  color: #94a3b8 !important;
+  font-weight: 700;
+}
+
+select.input-field {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+select.input-field option {
+  background-color: #090d16 !important;
+  color: #f8fafc !important;
+  padding: 10px 14px;
+}
+
 /* Checkbox Modern Styling */
 .custom-checkbox {
   appearance: none;
@@ -650,10 +693,10 @@ button, input, select, textarea {
 
 .filter-select {
   padding: 9px 14px;
-  background: rgba(255, 255, 255, 0.03);
+  background-color: #0f172a;
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-sm);
-  color: var(--text-body);
+  color: #f8fafc;
   font-size: 13px;
   cursor: pointer;
   outline: none;
@@ -662,6 +705,18 @@ button, input, select, textarea {
 
 .filter-select:focus {
   border-color: var(--border-focus);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
+}
+
+.filter-select option {
+  background-color: #090d16 !important;
+  color: #f8fafc !important;
+  padding: 10px 14px;
+}
+
+.filter-select option:disabled {
+  color: #64748b !important;
+  background-color: #090d16 !important;
 }
 
 .select-all-pill {
@@ -1340,6 +1395,120 @@ button, input, select, textarea {
   font-size: 10px;
   color: var(--text-faint);
   margin-top: 4px;
+}
+
+/* User Account Menu in Header */
+.user-header-wrapper {
+  position: relative;
+}
+
+.user-header-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  padding: 4px 12px 4px 4px;
+  border-radius: var(--radius-xl);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.user-header-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-focus);
+}
+
+.user-header-name {
+  font-size: 13px;
+  font-weight: 600;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-header-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 250px;
+  z-index: 160;
+  background: var(--bg-glass-dropdown);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(16px);
+  animation: slideUp 0.2s ease-out;
+  overflow: hidden;
+}
+
+.user-header-dropdown-info {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+  align-items: center;
+}
+
+.user-header-dropdown-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.user-dropdown-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-dropdown-email {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-dropdown-role {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent-primary);
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+}
+
+.user-header-dropdown-actions {
+  padding: 8px;
+}
+
+.user-dropdown-logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: #f87171;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.user-dropdown-logout-btn:hover {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
 }
 
 /* Toast System */

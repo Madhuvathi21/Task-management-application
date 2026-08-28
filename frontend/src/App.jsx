@@ -72,12 +72,18 @@ export default function App() {
   useEffect(() => {
     checkAuth();
 
-    const handleAuthChange = () => {
+    const handleAuthChange = (e) => {
+      // If it's a storage event across tabs, only handle token modifications
+      if (e && e.key && e.key !== 'token') return;
       checkAuth();
     };
 
     window.addEventListener('auth_change', handleAuthChange);
-    return () => window.removeEventListener('auth_change', handleAuthChange);
+    window.addEventListener('storage', handleAuthChange);
+    return () => {
+      window.removeEventListener('auth_change', handleAuthChange);
+      window.removeEventListener('storage', handleAuthChange);
+    };
   }, [checkAuth]);
 
   // Load user data & establish socket when user logs in
@@ -209,10 +215,19 @@ export default function App() {
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     disconnectSocket();
-    api.removeToken();
+    setTasks([]);
+    setUsers([]);
+    setNotifications([]);
+    setSelectedTaskIds([]);
+    setModalConfig({
+      isOpen: false,
+      mode: 'create',
+      task: null,
+    });
     setUser(null);
+    await api.logout();
     addToast('Signed out successfully', 'info');
   };
 
@@ -495,6 +510,8 @@ export default function App() {
           onMarkAllAsRead={handleMarkAllAsRead}
           onSelectTaskId={handleOpenTaskById}
           onAddTask={handleOpenCreateModal}
+          user={user}
+          onLogout={handleLogout}
         />
 
         {activeView === 'board' && (

@@ -130,9 +130,21 @@ const getUsers = async (req, res, next) => {
   }
 };
 
+// @desc    Logout user / terminate session
+// @route   POST /api/auth/logout
+// @access  Public
+const logoutUser = async (req, res, next) => {
+  try {
+    res.status(200).json({ message: 'Logged out successfully' });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   registerUser,
   loginUser,
+  logoutUser,
   getMe,
   getUsers,
 };

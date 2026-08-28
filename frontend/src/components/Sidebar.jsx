@@ -3,8 +3,9 @@ import { api } from '../utils/api';
 
 export default function Sidebar({ user, activeView, setActiveView, onLogout, taskCount = 0, teamCount = 0 }) {
   const handleLogout = () => {
-    api.removeToken();
-    onLogout();
+    if (onLogout) {
+      onLogout();
+    }
   };
 
   const getInitials = (name) => {
